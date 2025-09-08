@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light dark;
+  --primary-bg: #0b1020;
+  --secondary-bg: #0e1633;
+  --border-color: #243159;
+  --text-primary: #e9f0ff;
+  --text-muted: #9cb3ff;
+  --accent-color: #3b82f6;
+  --success-color: #91ffb3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.App {
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  background: var(--primary-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.App-header {
+  padding: 2rem 1.25rem;
+  background: linear-gradient(90deg, #0f1a3a, #0b1020);
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.App-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  letter-spacing: 0.02em;
+}
+
+.App-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.App-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 140px);
+  padding: 2rem;
+}
+
+.card {
+  background: var(--secondary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 640px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.title {
+  font-size: 1.25rem;
+  margin: 0 0 0.25rem;
+  color: var(--text-primary);
+}
+
+.muted {
+  color: var(--text-muted);
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
+}
+
+.lucky-button {
+  appearance: none;
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.lucky-button:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.lucky-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.result-container {
+  margin-top: 1.5rem;
+}
+
+.result {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #0a0f24;
+  color: var(--success-color);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  min-height: 120px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .App-header {
+    padding: 1.5rem 1rem;
+  }
+  
+  .App-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .App-main {
+    padding: 1rem;
+  }
+  
+  .card {
+    padding: 1.5rem;
+  }
+}

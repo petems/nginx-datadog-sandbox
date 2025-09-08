@@ -63,11 +63,11 @@ func randomStatusHandler(w http.ResponseWriter, r *http.Request) {
 	loge := log.
 		WithContext(sctx).
 		WithFields(logrus.Fields{
-			"url":        r.URL.String(),
-			"method":     r.Method,
+			"url":         r.URL.String(),
+			"method":      r.Method,
 			"remote_addr": r.RemoteAddr,
-			"request_id": requestID,
-			"user_agent": r.UserAgent(),
+			"request_id":  requestID,
+			"user_agent":  r.UserAgent(),
 		})
 
 	// Set content type for JSON responses
@@ -76,40 +76,40 @@ func randomStatusHandler(w http.ResponseWriter, r *http.Request) {
 	// Simulate different outcomes: 50% success, 30% client error, 20% server error
 	rand.Seed(time.Now().UnixNano())
 	outcome := rand.Float64()
-	
+
 	timestamp := time.Now().UTC().Format(time.RFC3339)
 
 	if outcome < 0.5 {
 		// Success case
 		span.SetTag("http.status_code", http.StatusOK)
 		span.SetTag(ext.HTTPCode, "200")
-		
+
 		response := SuccessResponse{
 			Status:    "success",
 			Message:   "Request processed successfully",
 			Timestamp: timestamp,
 			RequestID: requestID,
 		}
-		
+
 		loge.WithFields(logrus.Fields{
 			"status_code": http.StatusOK,
 			"response":    "success",
 		}).Info("Request processed successfully")
-		
+
 		w.WriteHeader(http.StatusOK)
 		json.NewEncoder(w).Encode(response)
-		
+
 	} else if outcome < 0.8 {
 		// Client error (400)
 		scenario := errorScenarios[rand.Intn(3)] // First 3 are 400 errors
-		
+
 		span.SetTag("http.status_code", scenario.StatusCode)
 		span.SetTag(ext.HTTPCode, fmt.Sprintf("%d", scenario.StatusCode))
 		span.SetTag(ext.Error, true)
 		span.SetTag("error.type", "client_error")
 		span.SetTag("error.code", scenario.ErrorCode)
 		span.SetTag("error.message", scenario.Message)
-		
+
 		response := ErrorResponse{
 			Error:     scenario.ErrorCode,
 			Message:   scenario.Message,
@@ -117,29 +117,29 @@ func randomStatusHandler(w http.ResponseWriter, r *http.Request) {
 			Timestamp: timestamp,
 			RequestID: requestID,
 		}
-		
+
 		loge.WithFields(logrus.Fields{
-			"status_code":  scenario.StatusCode,
-			"error_code":   scenario.ErrorCode,
+			"status_code":   scenario.StatusCode,
+			"error_code":    scenario.ErrorCode,
 			"error_message": scenario.Message,
-			"error_reason": scenario.Reason,
-			"error_type":   "client_error",
+			"error_reason":  scenario.Reason,
+			"error_type":    "client_error",
 		}).Error("Client error occurred")
-		
+
 		w.WriteHeader(scenario.StatusCode)
 		json.NewEncoder(w).Encode(response)
-		
+
 	} else {
 		// Server error (500)
 		scenario := errorScenarios[3+rand.Intn(3)] // Last 3 are 500 errors
-		
+
 		span.SetTag("http.status_code", scenario.StatusCode)
 		span.SetTag(ext.HTTPCode, fmt.Sprintf("%d", scenario.StatusCode))
 		span.SetTag(ext.Error, true)
 		span.SetTag("error.type", "server_error")
 		span.SetTag("error.code", scenario.ErrorCode)
 		span.SetTag("error.message", scenario.Message)
-		
+
 		response := ErrorResponse{
 			Error:     scenario.ErrorCode,
 			Message:   scenario.Message,
@@ -147,15 +147,15 @@ func randomStatusHandler(w http.ResponseWriter, r *http.Request) {
 			Timestamp: timestamp,
 			RequestID: requestID,
 		}
-		
+
 		loge.WithFields(logrus.Fields{
-			"status_code":  scenario.StatusCode,
-			"error_code":   scenario.ErrorCode,
+			"status_code":   scenario.StatusCode,
+			"error_code":    scenario.ErrorCode,
 			"error_message": scenario.Message,
-			"error_reason": scenario.Reason,
-			"error_type":   "server_error",
+			"error_reason":  scenario.Reason,
+			"error_type":    "server_error",
 		}).Error("Server error occurred")
-		
+
 		w.WriteHeader(scenario.StatusCode)
 		json.NewEncoder(w).Encode(response)
 	}
@@ -166,7 +166,7 @@ func main() {
 	defer tracer.Stop()
 
 	r := muxtrace.NewRouter()
-	r.HandleFunc("/", randomStatusHandler)
+	r.HandleFunc("/api/random", randomStatusHandler)
 
 	log.Println("Started")
 	log.Fatal(http.ListenAndServe(":8080", r))

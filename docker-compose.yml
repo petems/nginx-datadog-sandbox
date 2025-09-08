@@ -20,6 +20,8 @@ services:
       dockerfile: Dockerfile
     container_name: sample-nginx
     image: sample-nginx
+    depends_on:
+      - web
     labels:
       com.datadoghq.tags.env: 'dev'
       com.datadoghq.tags.service: 'sample-nginx'
@@ -35,6 +37,17 @@ services:
     environment:
       DD_AGENT_HOST: datadog
       DD_TRACE_AGENT_PORT: 8126
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: sample-web
+    image: sample-web
+    env_file:
+      - ./web/.env
+    environment:
+      - REACT_APP_DD_ENV=dev
 
   datadog:
     image: datadog/agent:7

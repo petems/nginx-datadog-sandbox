@@ -22,3 +22,6 @@ RUN get_latest_release() { \
     tar -xzf "$tarball" && \
     mv ngx_http_datadog_module.so /usr/lib/nginx/modules/ && \
     rm "$tarball"
+
+# Copy React build files from web container
+COPY --from=sample-web /app/build /usr/share/nginx/html
